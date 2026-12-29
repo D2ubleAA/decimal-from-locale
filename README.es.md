@@ -2,7 +2,7 @@
 
 Convierte el texto de un formulario o una celda CSV en una **cadena decimal exacta** para JSON. Conserva los céntimos, los ceros finales y el cero negativo. Si la entrada es incorrecta, indica dónde revisarla.
 
-[English](https://github.com/D2ubleAA/decimal-from-locale#readme) · [npm](https://www.npmjs.com/package/decimal-from-locale) · Cero dependencias · Tipos para TypeScript · Navegador y Node.js
+**[Probar la demo interactiva](https://d2ubleaa.github.io/decimal-from-locale/#es)** · [English](https://github.com/D2ubleAA/decimal-from-locale#readme) · [npm](https://www.npmjs.com/package/decimal-from-locale) · Cero dependencias · Tipos para TypeScript · Navegador y Node.js
 
 ```sh
 npm install decimal-from-locale
@@ -97,6 +97,6 @@ Un módulo ES síncrono para navegadores modernos (ES2022) y Node `^20.19.0 || >
 
 La aplicación se ocupa de los cálculos, las divisas, las máscaras de edición y la separación de columnas CSV.
 
-Desde el repositorio, `npm test` ejecuta las pruebas y `npm run demo` importa una columna de ejemplo y crea un formulario sin conexión en `artifacts/demo.html`. Ambas tareas funcionan sin instalar nada.
+Desde el repositorio, `npm test` ejecuta las pruebas. Con `npm run demo` puedes importar una columna de ejemplo, generar el formulario sin conexión en `artifacts/demo.html` y actualizar la copia de GitHub Pages en `docs/index.html`. Ambas tareas funcionan sin instalar nada.
 
 MIT © AlexGF

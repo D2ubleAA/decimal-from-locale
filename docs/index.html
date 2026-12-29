@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="decimal-from-locale · Decimal precision demo">decimal-from-locale · Prueba de precisión</title>
+<meta name="description" content="Try decimal-from-locale with localized numbers, exact decimal strings and scaled integers. All processing happens in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23103c32'/%3E%3Cpath d='M7 11h18M7 17h7' fill='none' stroke='%23f5f6ef' stroke-width='3'/%3E%3Cpath d='M19 16h6l-4 9h-3z' fill='%23c8efac'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light; --ink: #14392f; --muted: #52665f; --line: #cbd6cc; --paper: #f5f6ef;
+    --mono: 'Cascadia Mono', Consolas, monospace; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper) }
+  * { box-sizing: border-box }
+  body { max-width: 1080px; margin: auto; padding: 0 32px 32px }
+  header, .brand, .local, .samples, .output-head { display: flex; align-items: center; gap: 10px }
+  header, .output-head { justify-content: space-between }
+  header { padding: 24px 0; border-bottom: 1px solid var(--line) }
+  .brand { font: bold 16px var(--mono); letter-spacing: -.5px }
+  .brand svg { width: 32px; height: 32px }
+  .local { color: var(--muted); font-size: 13px }
+  .local::before { content: ''; width: 7px; height: 7px; background: #29835f; border-radius: 50% }
+  a { color: #17684d; text-underline-offset: 3px }
+  #language { font-size: 14px; font-weight: 600 }
+  .local { margin-left: auto; margin-right: 14px }
+  footer { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px; display: flex; gap: 20px; font-size: 14px }
+  h1, h2, p { margin: 0 }
+  h1 { font: normal clamp(38px, 5vw, 65px)/1.07 Georgia, serif; letter-spacing: -.045em; margin: 38px 0 12px }
+  h1 em { color: #167758 }
+  p { color: var(--muted); text-wrap: pretty }
+  form { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; background: white; border-radius: 18px;
+    box-shadow: 0 8px 26px #162c1b09; border: 1px solid var(--line) }
+  .panel { padding: 28px; min-width: 0 }
+  label, .caption { font-size: 13px; font-weight: 600 }
+  .entry { display: grid; grid-template-columns: 1fr auto; gap: 18px 12px; align-items: center }
+  .field { grid-column: 1/-1; min-width: 0 }
+  input, select, button { font: inherit; color: inherit; background: white; border: 1px solid #aebeb3; border-radius: 8px }
+  input { font: 19px var(--mono); width: 100%; margin-top: 7px; padding: 15px 12px }
+  select { padding: 8px 10px; font-size: 14px; cursor: pointer }
+  button { cursor: pointer; font-size: 13px; font-weight: 500; padding: 6px 11px }
+  button:hover { background: #edf5e6; border-color: #2e775b }
+  :focus-visible { outline: 3px solid #59a37c; outline-offset: 3px }
+  .samples { flex-wrap: wrap; gap: 7px; margin-top: 12px }
+  .reset { color: #226b50; border: 0; padding: 3px 0 3px 12px; text-decoration: underline; text-underline-offset: 3px }
+  .reset:hover { background: white; color: var(--ink) }
+  .answer { color: #fafdf3; background: #103c32; border-radius: 17px; display: flex; flex-direction: column }
+  .answer .caption, dt { color: #c5dcd1 }
+  #status { background: #c8efac; color: #12392e; padding: 3px 10px; font-size: 12px; font-weight: 650; border-radius: 20px }
+  .invalid #status { background: #ffd1b8 }
+  #result { margin: 20px 0; font: 26px/1.25 var(--mono); letter-spacing: -.04em; overflow-wrap: anywhere }
+  .invalid #result { color: #ffddc6; font-size: 21px }
+  dl { display: flex; gap: 12px 28px; flex-wrap: wrap; margin: auto 0 0; padding-top: 17px; border-top: 1px solid #ffffff3b }
+  dt { font-size: 12px }
+  dd { margin: 3px 0 0; font: 16px var(--mono); overflow-wrap: anywhere }
+  dl div { min-width: 0 }
+  #issue { color: #fff3e6; font-size: 15px }
+  #issue button { display: block; margin-top: 16px; color: var(--ink) }
+  h2 { font: normal 30px/1.2 Georgia, serif; letter-spacing: -.025em; margin: 36px 0 10px }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 }
+  td, th { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--line); font: 16px var(--mono) }
+  th { font: 600 13px system-ui, sans-serif; color: var(--muted) }
+  td:last-child { color: #675f57 }
+  mark { color: inherit; background: #cbefaa; font-weight: bold; border-radius: 3px }
+  code { font: .95em var(--mono) }
+  .note { font-size: 14px }
+  @media (max-width: 890px) {
+    body { max-width: 680px; padding: 0 18px 24px }
+    form { grid-template-columns: 1fr }
+    .panel { padding: 22px }
+    .answer { min-height: 208px }
+    thead { display: none }
+    tr { display: block; border-top: 1px solid var(--line); padding: 10px 0 }
+    td { display: flex; flex-wrap: wrap; gap: 4px; justify-content: space-between; border: none; font-size: 15px; padding: 4px 0 }
+    td::before { content: attr(data-title); font: 600 12px system-ui, sans-serif; color: var(--muted) }
+  }
+  @media (max-width: 700px) {
+    .local { display: none }
+  }
+  @media (max-width: 540px) {
+    h1 { margin-top: 28px }
+    .panel { padding: 17px }
+    .entry { grid-template-columns: 1fr; gap: 8px }
+    .field { margin-top: 5px }
+    #result { font-size: 21px }
+    input { font-size: 16px }
+    .brand { font-size: 15px }
+    .samples button { min-height: 40px }
+    td { display: block }
+    td::before { display: block; margin-bottom: 3px }
+  }
+  @media (max-width: 360px) {
+    .brand { font-size: 13px; gap: 6px }
+    .brand svg { width: 24px; height: 24px }
+  }
+</style>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#103c32"/>
+      <path d="M7 11h18M7 17h7" fill="none" stroke="#f5f6ef" stroke-width="3"/>
+      <path d="M19 16h6l-4 9h-3z" fill="#c8efac"/>
+    </svg>
+    decimal-from-locale
+  </div>
+  <span class="local" data-en="Runs locally · Zero dependencies">Procesamiento local · Sin dependencias</span>
+  <a id="language" lang="en" href="#en">English</a>
+</header>
+<main>
+  <h1><span data-en="Make every">Que cuente</span> <em data-en="decimal count.">cada decimal.</em></h1>
+  <p data-en="Pick the source format and paste an amount to see the exact string you can store in JSON.">Elige el formato del dato y pega una cantidad. Verás el texto exacto que puedes guardar en JSON.</p>
+  <form>
+    <div class="panel">
+      <div class="entry">
+        <label for="format" data-en="Source format">Formato de origen</label>
+        <select id="format">
+          <option value="es-ES" data-en="Spain · es-ES">España · es-ES</option>
+          <option value="en-US" data-en="USA · en-US">EE. UU. · en-US</option>
+          <option value="de-DE" data-en="Germany · de-DE">Alemania · de-DE</option>
+          <option value="fr-FR" data-en="France · fr-FR">Francia · fr-FR</option>
+        </select>
+        <div class="field">
+          <div class="output-head">
+            <label for="amount" data-en="Original amount">Cantidad original</label>
+            <button type="button" class="reset" data-text="9.007.199.254.740.993,01" data-format="es-ES" data-en="Reset">Restablecer</button>
+          </div>
+          <input id="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="9.007.199.254.740.993,01">
+        </div>
+      </div>
+      <div class="samples" aria-label="Ejemplos" role="group">
+        <button type="button" data-text="1,234">1,234</button>
+        <button type="button" data-text="-0,00" data-format="es-ES" data-en="Negative zero">Cero negativo</button>
+        <button type="button" data-text="1&#8239;234,50" data-format="fr-FR" data-en="Thin space">Espacio fino</button>
+        <button type="button" data-text="12.34,56" data-format="es-ES" data-en="Invalid grouping">Grupo inválido</button>
+      </div>
+    </div>
+    <div class="answer panel" aria-live="polite">
+      <div class="output-head"><span class="caption" data-en="Normalized decimal">Decimal normalizado</span><span id="status"></span></div>
+      <output id="result" for="amount format"></output>
+      <dl>
+        <div><dt data-en="Sign">Signo</dt><dd id="sign"></dd></div>
+        <div><dt data-en="Scale">Escala</dt><dd id="scale"></dd></div>
+        <div><dt data-en="Integer at scale 2">Entero a escala 2</dt><dd id="units"></dd></div>
+      </dl>
+      <div id="issue" hidden><span></span><button type="button" data-en="Show error position">Ver posición del error</button></div>
+    </div>
+  </form>
+  <h2 data-en="One cent apart">Un céntimo de diferencia</h2>
+  <p><span data-en="These two Spanish amounts become identical when you convert the normalized text to">Estas dos cantidades españolas se vuelven idénticas al convertir el texto normalizado a</span> <code>Number</code>.</p>
+  <table>
+    <thead><tr><th data-en="Source · es-ES">Origen · es-ES</th><th data-en="Exact text">Texto exacto</th><th data-en="Converted to Number">Al convertir a Number</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="note"><span data-en="Try">Prueba</span> <code>1,234</code> <span data-en="and switch from Spain to the USA. The comma changes from a decimal separator to a thousands separator.">y cambia de España a EE. UU. La coma pasa de separar decimales a separar miles.</span></p>
+</main>
+<footer>
+  <a href="https://github.com/D2ubleAA/decimal-from-locale">GitHub</a>
+  <a href="https://www.npmjs.com/package/decimal-from-locale">npm</a>
+</footer>
+<script type="module">
+  // @ts-check
+/** @import { DecimalFormat, DecimalErrorCode, DecimalError } from './index.js' */
+
+const LIMIT = 10_000
+const SPACES = ' \u00a0\u2009\u202f'
+
+/** @param {DecimalFormat} format */
+function separators(format) {
+  switch (format) {
+    case 'en-US': return ['.', ',']
+    case 'es-ES':
+    case 'de-DE': return [',', '.']
+    case 'fr-FR': return [',', SPACES]
+  }
+
+  if (format && typeof format === 'object' && !Array.isArray(format) && Object.hasOwn(format, 'decimal')) {
+    const decimal = format.decimal
+    const group = Object.hasOwn(format, 'group') ? format.group : undefined
+    const validGroup = group === undefined || (typeof group === 'string' &&
+      group.length === 1 && (SPACES + ".,'’").includes(group) && group !== decimal)
+    if ((decimal === '.' || decimal === ',') && validGroup &&
+        Object.keys(format).every(key => key === 'decimal' || key === 'group')) {
+      return [decimal, group ?? '']
+    }
+  }
+  throw new TypeError('Expected es-ES, en-US, de-DE, fr-FR or explicit decimal and optional group separators')
+}
+
+/** @param {DecimalErrorCode} code @param {number} index @returns {DecimalError} */
+function error(code, index) {
+  return { ok: false, code, index }
+}
+
+/** @type {typeof import('./index.js').parseDecimal} */
+export const parseDecimal = (input, format) => {
+  if (typeof input !== 'string') throw new TypeError('Expected the original decimal text')
+  const [decimal, groups] = separators(format)
+  if (input.length > LIMIT) return error('TOO_LONG', LIMIT)
+
+  let start = 0
+  let end = input.length
+  while (start < end && SPACES.includes(input[start])) start++
+  while (end > start && SPACES.includes(input[end - 1])) end--
+  if (start === end) return error('EMPTY', 0)
+
+  const negative = input[start] === '-' || input[start] === '−'
+  if (negative || input[start] === '+') start++
+  if (start === end) return error('MISSING_INTEGER', start)
+
+  let integer = ''
+  let groupIndex = -1
+  let fractionStart = -1
+  for (let i = start; i < end; i++) {
+    const ch = input[i]
+    if (ch >= '0' && ch <= '9') {
+      if (fractionStart < 0) integer += ch
+    } else if (ch === decimal) {
+      if (fractionStart >= 0) return error('MULTIPLE_DECIMALS', i)
+      if (!integer) return error('MISSING_INTEGER', i)
+      fractionStart = i + 1
+    } else if (groups.includes(ch)) {
+      if (fractionStart >= 0 || i === start) return error('INVALID_GROUPING', i)
+      // Check each group before discarding its separator. French spaces must match.
+      if (groupIndex < 0) {
+        if (i - start > 3) return error('INVALID_GROUPING', i)
+      } else {
+        if (ch !== input[groupIndex]) return error('INVALID_GROUPING', i)
+        if (i - groupIndex !== 4) return error('INVALID_GROUPING', groupIndex)
+      }
+      groupIndex = i
+    } else {
+      return error('INVALID_CHARACTER', i)
+    }
+  }
+
+  const integerEnd = fractionStart < 0 ? end : fractionStart - 1
+  if (groupIndex >= 0 && integerEnd - groupIndex !== 4) return error('INVALID_GROUPING', groupIndex)
+  if (fractionStart === end) return error('MISSING_FRACTION', end)
+
+  const fraction = fractionStart < 0 ? '' : input.slice(fractionStart, end)
+  const value = (negative ? '-' : '') + integer.replace(/^0+(?=\d)/, '') + (fraction ? '.' + fraction : '')
+  return { ok: true, value, sign: negative ? -1 : 1, scale: fraction.length }
+}
+
+/** @type {typeof import('./index.js').parseScaled} */
+export const parseScaled = (input, format, scale) => {
+  if (!Number.isInteger(scale) || scale < 0 || scale > LIMIT) {
+    throw new RangeError('Scale must be an integer from 0 to 10000')
+  }
+  const parsed = parseDecimal(input, format)
+  if (!parsed.ok) return parsed
+
+  const digits = parsed.value.replace('.', '')
+  const excess = parsed.scale - scale
+  if (excess > 0) {
+    const lost = digits.slice(-excess).search(/[1-9]/)
+    // Fraction digits are contiguous in the source, even with a grouped integer.
+    if (lost >= 0) return error('INEXACT_SCALE', input.trimEnd().length - excess + lost)
+    return { ok: true, units: BigInt(digits.slice(0, -excess)), scale }
+  }
+  return { ok: true, units: BigInt(digits + '0'.repeat(-excess)), scale }
+}
+
+
+  const el = selector => document.querySelector(selector)
+  const field = el('#amount')
+  const locale = el('#format')
+  const spanish = {
+    EMPTY: 'Escribe una cantidad.',
+    MISSING_INTEGER: 'Faltan las cifras de la parte entera.',
+    MISSING_FRACTION: 'Faltan cifras después del separador decimal.',
+    INVALID_CHARACTER: 'El carácter marcado no forma parte del formato elegido.',
+    INVALID_GROUPING: 'Revisa el separador marcado. Cada grupo de miles debe tener tres cifras.',
+    MULTIPLE_DECIMALS: 'Solo se admite un separador decimal.',
+    TOO_LONG: 'El límite es de 10.000 caracteres.',
+  }
+  const english = {
+    EMPTY: 'Enter an amount.',
+    MISSING_INTEGER: 'Enter digits before the decimal separator.',
+    MISSING_FRACTION: 'Enter digits after the decimal separator.',
+    INVALID_CHARACTER: 'This character is invalid in the selected format.',
+    INVALID_GROUPING: 'Check the separator. Each thousands group needs three digits.',
+    MULTIPLE_DECIMALS: 'Only one decimal separator is allowed.',
+    TOO_LONG: 'The limit is 10,000 characters.',
+  }
+  let en
+
+  function update() {
+    const parsed = parseDecimal(field.value, locale.value)
+    el('.answer').classList.toggle('invalid', !parsed.ok)
+    field.setAttribute('aria-invalid', String(!parsed.ok))
+    el('dl').style.display = parsed.ok ? '' : 'none'
+    el('#issue').hidden = parsed.ok
+    el('#status').textContent = parsed.ok ? (en ? 'Valid' : 'Válido') : (en ? 'Check input' : 'Revisar')
+    if (parsed.ok) {
+      el('#result').textContent = parsed.value
+      el('#sign').textContent = parsed.sign === 1 ? '+1' : '−1'
+      el('#scale').textContent = parsed.scale
+      const fixed = parseScaled(field.value, locale.value, 2)
+      el('#units').textContent = fixed.ok ? String(fixed.units) : (en ? 'Needs rounding' : 'Requiere redondeo')
+    } else {
+      el('#result').textContent = parsed.code
+      el('#issue span').textContent = en
+        ? english[parsed.code] + ' Index ' + parsed.index + ' (zero-based).'
+        : spanish[parsed.code] + ' Índice ' + parsed.index + ' (desde 0).'
+      el('#issue button').onclick = () => {
+        field.focus()
+        field.setSelectionRange(parsed.index, parsed.index + 1)
+      }
+    }
+  }
+
+  el('form').onsubmit = event => { event.preventDefault(); update() }
+  field.oninput = update
+  locale.onchange = update
+  for (const button of document.querySelectorAll('[data-text]')) {
+    button.onclick = () => {
+      field.value = button.dataset.text
+      if (button.dataset.format) locale.value = button.dataset.format
+      update()
+    }
+  }
+
+  for (const text of ['9.007.199.254.740.993,01', '9.007.199.254.740.993,02']) {
+    const row = el('tbody').insertRow()
+    const { value } = parseDecimal(text, 'es-ES')
+    for (const item of [text, value, String(Number(value))]) {
+      const cell = row.insertCell()
+      if (cell.cellIndex === 2) cell.textContent = item
+      else {
+        const content = document.createElement('span')
+        const last = document.createElement('mark')
+        last.textContent = item.slice(-1)
+        content.append(item.slice(0, -1), last)
+        cell.append(content)
+      }
+    }
+  }
+  function setLanguage() {
+    en = location.hash ? location.hash === '#en' : location.protocol !== 'file:'
+    document.documentElement.lang = en ? 'en' : 'es'
+    const link = el('#language')
+    link.lang = en ? 'es' : 'en'
+    link.href = '#' + link.lang
+    link.textContent = en ? 'Español' : 'English'
+    el('.samples').setAttribute('aria-label', en ? 'Examples' : 'Ejemplos')
+    for (const piece of document.querySelectorAll('[data-en]')) {
+      piece.dataset.es ??= piece.textContent
+      piece.textContent = en ? piece.dataset.en : piece.dataset.es
+    }
+    const headings = document.querySelectorAll('th')
+    for (const cell of document.querySelectorAll('td')) {
+      cell.dataset.title = headings[cell.cellIndex].textContent
+    }
+    update()
+  }
+  window.addEventListener('hashchange', setLanguage)
+  setLanguage()
+</script>
+</html>

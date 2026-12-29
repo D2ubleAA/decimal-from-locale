@@ -28,6 +28,7 @@ try {
   const installed = join(dir, 'node_modules', pkg.name)
   const manifest = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
   assert.equal(manifest.version, pkg.version)
+  assert.equal(manifest.homepage, 'https://d2ubleaa.github.io/decimal-from-locale/')
   for (const key of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies', 'bundledDependencies']) {
     assert(!Object.keys(manifest[key] ?? {}).length, 'Unexpected ' + key)
   }
@@ -46,7 +47,10 @@ try {
     `)
   }
   for (const name of ['README.md', 'README.es.md']) {
-    const snippet = readFileSync(join(installed, name), 'utf8').match(/`{3}js\s*([\s\S]*?)`{3}/)?.[1]
+    const readme = readFileSync(join(installed, name), 'utf8')
+    const demo = manifest.homepage + (name === 'README.es.md' ? '#es' : '')
+    assert(readme.includes('](' + demo + ')'), 'Missing demo link in ' + name)
+    const snippet = readme.match(/`{3}js\s*([\s\S]*?)`{3}/)?.[1]
     assert(snippet?.includes("from 'decimal-from-locale'"), 'Missing quick start in ' + name)
     run('--input-type=module', '-e', snippet + `
       import assert from 'node:assert/strict'

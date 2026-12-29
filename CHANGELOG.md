@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-29
+
+- Publish the [interactive demo](https://d2ubleaa.github.io/decimal-from-locale/) in English and Spanish on GitHub Pages.
+- Link the demo from both READMEs and the npm homepage. The parser and TypeScript declarations are unchanged.
+
 ## 0.1.0 — 2026-12-29
 
 - Parse complete localized decimal fields into JSON-safe text, sign and scale.

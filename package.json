@@ -1,6 +1,6 @@
 {
   "name": "decimal-from-locale",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Parse localized decimals into exact strings or scaled BigInts. Preserve trailing zeros and locate invalid grouping in forms and CSV fields.",
   "keywords": [
     "decimal",
@@ -23,7 +23,7 @@
     "type": "git",
     "url": "git+https://github.com/D2ubleAA/decimal-from-locale.git"
   },
-  "homepage": "https://github.com/D2ubleAA/decimal-from-locale#readme",
+  "homepage": "https://d2ubleaa.github.io/decimal-from-locale/",
   "bugs": {
     "url": "https://github.com/D2ubleAA/decimal-from-locale/issues"
   },
@@ -50,7 +50,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test tests/examples.test.mjs tests/parse.test.mjs",
     "demo": "node examples/import.mjs && node scripts/demo.mjs",
     "benchmark": "node scripts/benchmark.mjs",
     "test:pack": "node scripts/verify-package.mjs",

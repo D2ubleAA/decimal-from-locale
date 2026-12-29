@@ -2,7 +2,7 @@
 
 Parse a localized amount **directly into decimal text**. Keep the last cent, trailing zeros and negative zero when a form or a CSV column feeds a JSON API. Get a field offset for invalid input.
 
-[Español](https://github.com/D2ubleAA/decimal-from-locale/blob/main/README.es.md) · [npm](https://www.npmjs.com/package/decimal-from-locale) · Zero dependencies · TypeScript declarations · Browser and Node.js
+**[Try the live demo](https://d2ubleaa.github.io/decimal-from-locale/)** · [Español](https://github.com/D2ubleAA/decimal-from-locale/blob/main/README.es.md) · [npm](https://www.npmjs.com/package/decimal-from-locale) · Zero dependencies · TypeScript declarations · Browser and Node.js
 
 ```sh
 npm install decimal-from-locale
@@ -97,6 +97,6 @@ One synchronous ES module for modern browsers (ES2022) and Node `^20.19.0 || >=2
 
 This package handles complete decimal fields. Arithmetic, CSV tokenization, live input masks and currency conversion belong in the calling application.
 
-In the source checkout, `npm test` runs the tests and `npm run demo` imports a sample column and writes an offline form to `artifacts/demo.html`. Neither command requires an install.
+In the source checkout, `npm test` runs the tests. Run `npm run demo` to import a sample column, generate the offline form at `artifacts/demo.html` and refresh the GitHub Pages copy at `docs/index.html`. Both commands work without an install.
 
 MIT © AlexGF
