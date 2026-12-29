@@ -1,0 +1,60 @@
+{
+  "name": "decimal-from-locale",
+  "version": "0.1.0",
+  "description": "Parse localized decimals into exact strings or scaled BigInts. Preserve trailing zeros and locate invalid grouping in forms and CSV fields.",
+  "keywords": [
+    "decimal",
+    "locale",
+    "parse",
+    "localized-number",
+    "i18n",
+    "precision",
+    "bigint",
+    "fixed-point",
+    "number-parser",
+    "csv",
+    "validation",
+    "typescript",
+    "zero-dependencies"
+  ],
+  "license": "MIT",
+  "author": "AlexGF (https://github.com/D2ubleAA)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/D2ubleAA/decimal-from-locale.git"
+  },
+  "homepage": "https://github.com/D2ubleAA/decimal-from-locale#readme",
+  "bugs": {
+    "url": "https://github.com/D2ubleAA/decimal-from-locale/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.es.md"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/import.mjs && node scripts/demo.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "test:pack": "node scripts/verify-package.mjs",
+    "release:check": "npm test && npm run demo && node scripts/verify-package.mjs --dry-run",
+    "prepublishOnly": "npm test"
+  }
+}
