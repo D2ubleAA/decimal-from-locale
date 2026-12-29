@@ -28,3 +28,5 @@ parseDecimal('1.2', { decimal: '.', group: '.' })
 parseDecimal('100', 'es')
 // @ts-expect-error Scale is mandatory.
 parseScaled('1', 'de-DE')
+
+parseDecimal('12,34,567.80', 'en-IN')

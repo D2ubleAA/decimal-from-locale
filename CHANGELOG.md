@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-29
+
+- Add en-IN grouping to the parser, TypeScript declarations and browser demo. Keep the existing formats strict.
+- Adopt ISC for this release and standardize the README badges.
+
 ## 0.1.2 — 2026-12-29
 
 - Add a screenshot to each README that opens the demo in the same language. GitHub Pages hosts the images so the npm archive stays small.

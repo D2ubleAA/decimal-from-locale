@@ -113,6 +113,7 @@
           <option value="es-ES" data-en="Spain · es-ES">España · es-ES</option>
           <option value="en-US" data-en="USA · en-US">EE. UU. · en-US</option>
           <option value="de-DE" data-en="Germany · de-DE">Alemania · de-DE</option>
+          <option value="en-IN">India · en-IN</option>
           <option value="fr-FR" data-en="France · fr-FR">Francia · fr-FR</option>
         </select>
         <div class="field">
@@ -127,6 +128,7 @@
         <button type="button" data-text="1,234">1,234</button>
         <button type="button" data-text="-0,00" data-format="es-ES" data-en="Negative zero">Cero negativo</button>
         <button type="button" data-text="1&#8239;234,50" data-format="fr-FR" data-en="Thin space">Espacio fino</button>
+        <button type="button" data-text="12,34,567.80" data-format="en-IN">12,34,567.80</button>
         <button type="button" data-text="12.34,56" data-format="es-ES" data-en="Invalid grouping">Grupo inválido</button>
       </div>
     </div>
@@ -164,7 +166,7 @@
     MISSING_INTEGER: 'Faltan las cifras de la parte entera.',
     MISSING_FRACTION: 'Faltan cifras después del separador decimal.',
     INVALID_CHARACTER: 'El carácter marcado no forma parte del formato elegido.',
-    INVALID_GROUPING: 'Revisa el separador marcado. Cada grupo de miles debe tener tres cifras.',
+    INVALID_GROUPING: 'Revisa el separador marcado. Comprueba la agrupación del formato seleccionado.',
     MULTIPLE_DECIMALS: 'Solo se admite un separador decimal.',
     TOO_LONG: 'El límite es de 10.000 caracteres.',
   }
@@ -173,7 +175,7 @@
     MISSING_INTEGER: 'Enter digits before the decimal separator.',
     MISSING_FRACTION: 'Enter digits after the decimal separator.',
     INVALID_CHARACTER: 'This character is invalid in the selected format.',
-    INVALID_GROUPING: 'Check the separator. Each thousands group needs three digits.',
+    INVALID_GROUPING: 'Check the separator. Use the grouping of the selected format.',
     MULTIPLE_DECIMALS: 'Only one decimal separator is allowed.',
     TOO_LONG: 'The limit is 10,000 characters.',
   }

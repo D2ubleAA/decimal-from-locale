@@ -1,4 +1,4 @@
-export type DecimalLocale = 'es-ES' | 'en-US' | 'de-DE' | 'fr-FR'
+export type DecimalLocale = 'es-ES' | 'en-US' | 'en-IN' | 'de-DE' | 'fr-FR'
 
 type CommonGroup = ' ' | '\u00a0' | '\u2009' | '\u202f' | "'" | '’'
 

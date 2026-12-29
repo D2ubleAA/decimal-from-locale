@@ -42,6 +42,7 @@ try {
       ${load}
       if (Object.keys(api).sort().join() !== 'parseDecimal,parseScaled' ||
           api.parseDecimal('1.234,50', 'es-ES').value !== '1234.50' ||
+          api.parseDecimal('12,34,567.80', 'en-IN').value !== '1234567.80' ||
           api.parseScaled('9,007,199,254,740,993.02', 'en-US', 2).units !== 900719925474099302n ||
           api.parseDecimal('12.34,56', 'de-DE').index !== 2) throw Error('Package API mismatch')
     `)

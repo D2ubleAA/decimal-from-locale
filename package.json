@@ -1,6 +1,6 @@
 {
   "name": "decimal-from-locale",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Parse localized decimals into exact strings or scaled BigInts. Preserve trailing zeros and locate invalid grouping in forms and CSV fields.",
   "keywords": [
     "decimal",
@@ -17,7 +17,7 @@
     "typescript",
     "zero-dependencies"
   ],
-  "license": "MIT",
+  "license": "ISC",
   "author": "AlexGF (https://github.com/D2ubleAA)",
   "repository": {
     "type": "git",

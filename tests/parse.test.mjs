@@ -160,11 +160,11 @@ test('bounded input length and scale include their upper limits', () => {
   assert.equal(parseScaled(tiny, 'es-ES', 31).units, 1n)
 })
 
-test('formatted BigInts round-trip over four locales, with and without grouping', () => {
-  for (const locale of ['es-ES', 'en-US', 'fr-FR', 'de-DE']) {
+test('formatted BigInts round-trip over five locales, with and without grouping', () => {
+  for (const locale of ['es-ES', 'en-US', 'en-IN', 'fr-FR', 'de-DE']) {
     for (const useGrouping of [true, false]) {
       const intl = new Intl.NumberFormat(locale, { useGrouping })
-      const point = locale === 'en-US' ? '.' : ','
+      const point = locale.startsWith('en-') ? '.' : ','
       for (let digits = 1; digits <= 100; digits++) {
         const integer = 10n ** BigInt(digits) - 1n
         const fraction = String(digits).padStart(3, '0') + '0'
@@ -184,4 +184,18 @@ test('all short dot/comma combinations agree with an independent grammar', () =>
     if (text.length < 7) for (const ch of '2.,-+') check(text + ch)
   }
   check('')
+})
+
+test('en-IN groups from the right and preserves source offsets and scale', () => {
+  for (const input of ['1234567.80', '12,34,567.80']) {
+    assert.equal(parseDecimal(input, 'en-IN').value, '1234567.80')
+    assert.equal(parseScaled(input, 'en-IN', 2).units, 123456780n)
+  }
+  assert.equal(parseDecimal('−1,23,45,678.900', 'en-IN').value, '-12345678.900')
+  for (const [invalid, offset] of [['123,456', 3], ['1,234,567', 1], ['12,34,56.78', 5], [' -12,3,456', 4]]) {
+    assert.deepEqual(parseDecimal(invalid, 'en-IN'), { ok: false, code: 'INVALID_GROUPING', index: offset })
+  }
+  for (const format of ['en-US', { decimal: '.', group: ',' }]) {
+    assert.equal(parseDecimal('12,34,567.80', format).ok, false)
+  }
 })

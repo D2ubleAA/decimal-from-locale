@@ -7,6 +7,7 @@ const SPACES = ' \u00a0\u2009\u202f'
 /** @param {DecimalFormat} format */
 function separators(format) {
   switch (format) {
+    case 'en-IN':
     case 'en-US': return ['.', ',']
     case 'es-ES':
     case 'de-DE': return [',', '.']
@@ -23,7 +24,7 @@ function separators(format) {
       return [decimal, group ?? '']
     }
   }
-  throw new TypeError('Expected es-ES, en-US, de-DE, fr-FR or explicit decimal and optional group separators')
+  throw new TypeError('Expected es-ES, en-US, en-IN, de-DE, fr-FR or explicit decimal and optional group separators')
 }
 
 /** @param {DecimalErrorCode} code @param {number} index @returns {DecimalError} */
@@ -35,6 +36,8 @@ function error(code, index) {
 export const parseDecimal = (input, format) => {
   if (typeof input !== 'string') throw new TypeError('Expected the original decimal text')
   const [decimal, groups] = separators(format)
+  // The rightmost group always has three digits. en-IN uses pairs to its left.
+  const secondary = format === 'en-IN' ? 2 : 3
   if (input.length > LIMIT) return error('TOO_LONG', LIMIT)
 
   let start = 0
@@ -62,10 +65,10 @@ export const parseDecimal = (input, format) => {
       if (fractionStart >= 0 || i === start) return error('INVALID_GROUPING', i)
       // Check each group before discarding its separator. French spaces must match.
       if (groupIndex < 0) {
-        if (i - start > 3) return error('INVALID_GROUPING', i)
+        if (i - start > secondary) return error('INVALID_GROUPING', i)
       } else {
         if (ch !== input[groupIndex]) return error('INVALID_GROUPING', i)
-        if (i - groupIndex !== 4) return error('INVALID_GROUPING', groupIndex)
+        if (i - groupIndex !== secondary + 1) return error('INVALID_GROUPING', groupIndex)
       }
       groupIndex = i
     } else {

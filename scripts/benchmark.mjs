@@ -3,10 +3,10 @@ import { parseDecimal, parseScaled } from 'decimal-from-locale'
 
 // Generate before timing. Each locale has the same share of rejected fields.
 const rows = []
-for (const locale of ['es-ES', 'en-US', 'fr-FR', 'de-DE']) {
+for (const locale of ['es-ES', 'en-US', 'en-IN', 'fr-FR', 'de-DE']) {
   const intl = new Intl.NumberFormat(locale, { useGrouping: true })
-  const point = locale === 'en-US' ? '.' : ','
-  for (let i = 0; i < 25_000; i++) {
+  const point = locale.startsWith('en-') ? '.' : ','
+  for (let i = 0; i < 20_000; i++) {
     const integer = BigInt(i) + (i % 3 === 0 ? 9007199254740993n : 1000n)
     const fraction = String(i % 100).padStart(2, '0')
     const text = intl.format(integer) + point + fraction + (i % 10 ? '' : 'x')

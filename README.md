@@ -1,5 +1,10 @@
 # decimal-from-locale
 
+[![Version](https://img.shields.io/npm/v/decimal-from-locale.svg?label=version&color=2563eb)](https://www.npmjs.com/package/decimal-from-locale)
+[![Monthly npm downloads](https://img.shields.io/npm/dm/decimal-from-locale.svg?label=downloads&color=0f766e)](https://www.npmjs.com/package/decimal-from-locale)
+[![Tests](https://img.shields.io/github/actions/workflow/status/D2ubleAA/decimal-from-locale/test.yml?branch=main&label=tests)](https://github.com/D2ubleAA/decimal-from-locale/actions/workflows/test.yml)
+[![ISC license](https://img.shields.io/npm/l/decimal-from-locale.svg?label=license&color=6554c0)](https://github.com/D2ubleAA/decimal-from-locale/blob/main/LICENSE)
+
 Parse a localized amount **directly into decimal text**. Keep the last cent, trailing zeros and negative zero when a form or a CSV column feeds a JSON API. Get a field offset for invalid input.
 
 **[Try the live demo](https://d2ubleaa.github.io/decimal-from-locale/)** · [Español](https://github.com/D2ubleAA/decimal-from-locale/blob/main/README.es.md) · [npm](https://www.npmjs.com/package/decimal-from-locale) · Zero dependencies · TypeScript declarations · Browser and Node.js
@@ -39,11 +44,12 @@ Pass the format of the **source data** on every call. The same `1,234` means `"1
 |---|---|---|---|
 | `es-ES`, `de-DE` | `1.234,50`, `1234,50` | comma | dot |
 | `en-US` | `1,234.50`, `1234.50` | dot | comma |
+| `en-IN` | `12,34,567.80`, `1234567.80` | dot | comma |
 | `fr-FR` | `1 234,50`, `1234,50` | comma | space |
 | `{ decimal: '.' }` | `1234.50` | dot | forbidden |
 | `{ decimal: '.', group: '’' }` | `1’234.50` | dot | exact character |
 
-- These four presets have fixed rules independent of the host locale. Grouping is optional. When present, the first group contains 1–3 digits and every subsequent group contains 3.
+- Grouping is optional. In `en-IN`, the last group has three digits, intermediate groups have two and the first has one or two. In other formats, the first group has one to three digits and the remaining groups have three.
 - French accepts a regular space, non-breaking space, thin space or narrow non-breaking space (U+0020, U+00A0, U+2009, U+202F). Use one kind per amount. These spaces are also accepted at the edges of any field.
 - Custom `decimal` is `.` or `,`. Optional `group` is the other separator, one of the four spaces, `'` or `’`. Omit it to **disable grouping** in a form where `1,234` could otherwise silently turn into `1234`.
 - Use ASCII digits and an optional leading `+`, `-` or `−`. Include a digit before and after a decimal separator. Currency symbols, percentages, exponents, newlines and partial values such as `1,` are rejected.
@@ -101,4 +107,4 @@ This package handles complete decimal fields. Arithmetic, CSV tokenization, live
 
 In the source checkout, `npm test` runs the tests. Run `npm run demo` to import a sample column, generate the offline form at `artifacts/demo.html` and refresh the GitHub Pages copy at `docs/index.html`. Both commands work without an install.
 
-MIT © AlexGF
+ISC © AlexGF

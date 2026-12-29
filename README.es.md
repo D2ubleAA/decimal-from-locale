@@ -1,5 +1,10 @@
 # decimal-from-locale
 
+[![Versión](https://img.shields.io/npm/v/decimal-from-locale.svg?label=version&color=2563eb)](https://www.npmjs.com/package/decimal-from-locale)
+[![Descargas mensuales en npm](https://img.shields.io/npm/dm/decimal-from-locale.svg?label=downloads&color=0f766e)](https://www.npmjs.com/package/decimal-from-locale)
+[![Pruebas](https://img.shields.io/github/actions/workflow/status/D2ubleAA/decimal-from-locale/test.yml?branch=main&label=tests)](https://github.com/D2ubleAA/decimal-from-locale/actions/workflows/test.yml)
+[![Licencia ISC](https://img.shields.io/npm/l/decimal-from-locale.svg?label=license&color=6554c0)](https://github.com/D2ubleAA/decimal-from-locale/blob/main/LICENSE)
+
 Convierte el texto de un formulario o una celda CSV en una **cadena decimal exacta** para JSON. Conserva los céntimos, los ceros finales y el cero negativo. Si la entrada es incorrecta, indica dónde revisarla.
 
 **[Probar la demo interactiva](https://d2ubleaa.github.io/decimal-from-locale/#es)** · [English](https://github.com/D2ubleAA/decimal-from-locale#readme) · [npm](https://www.npmjs.com/package/decimal-from-locale) · Cero dependencias · Tipos para TypeScript · Navegador y Node.js
@@ -39,11 +44,12 @@ Cada llamada exige el formato **del dato**. Por ejemplo, `1,234` significa `"1.2
 |---|---|---|---|
 | `es-ES`, `de-DE` | `1.234,50`, `1234,50` | coma | punto |
 | `en-US` | `1,234.50`, `1234.50` | punto | coma |
+| `en-IN` | `12,34,567.80`, `1234567.80` | punto | coma |
 | `fr-FR` | `1 234,50`, `1234,50` | coma | espacio |
 | `{ decimal: '.' }` | `1234.50` | punto | prohibidos |
 | `{ decimal: '.', group: '’' }` | `1’234.50` | punto | carácter exacto |
 
-- Las reglas de los cuatro formatos son fijas e independientes del equipo. Si hay agrupación, se exigen entre una y tres cifras en el primer grupo y tres en cada uno de los demás.
+- La agrupación es opcional. En `en-IN`, el último grupo tiene tres cifras, los intermedios dos y el primero una o dos. En los demás formatos, el primer grupo tiene de una a tres cifras y los restantes tres.
 - El formato francés admite espacio común, de no separación, fino o estrecho de no separación (U+0020, U+00A0, U+2009 y U+202F). Solo se admite una clase de espacio entre grupos. Cualquiera de los cuatro puede rodear el campo en todos los formatos.
 - Con separadores explícitos, `decimal` puede ser `.` o `,`. El valor de `group` puede ser el otro separador, uno de los cuatro espacios, `'` o `’`. Omite `group` para **prohibir la agrupación** en un formulario donde una coma mal puesta pueda multiplicar la cantidad por mil.
 - Se aceptan cifras del 0 al 9 y un signo inicial opcional `+`, `-` o `−`. Escribe al menos una cifra a cada lado del separador decimal. Se rechazan símbolos de moneda, porcentajes, exponentes, saltos de línea y valores incompletos como `1,`.
@@ -101,4 +107,4 @@ La aplicación se ocupa de los cálculos, las divisas, las máscaras de edición
 
 Desde el repositorio, `npm test` ejecuta las pruebas. Con `npm run demo` puedes importar una columna de ejemplo, generar el formulario sin conexión en `artifacts/demo.html` y actualizar la copia de GitHub Pages en `docs/index.html`. Ambas tareas funcionan sin instalar nada.
 
-MIT © AlexGF
+ISC © AlexGF
