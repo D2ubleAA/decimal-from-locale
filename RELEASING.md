@@ -15,6 +15,8 @@ npm run benchmark
 
 La demo importa seis campos y genera `artifacts/demo.html` y `docs/index.html` a partir de `examples/form.html` e `index.js`. Incluye los cambios de `docs/index.html` en la revisión para que GitHub Pages publique la copia actualizada desde `main`. Revisa [la demo en inglés](https://d2ubleaa.github.io/decimal-from-locale/) y [en español](https://d2ubleaa.github.io/decimal-from-locale/#es), el cambio de `1,234` entre España y EE. UU., el cero negativo, el espacio fino y la selección del separador en «Grupo inválido». La medición de rendimiento es informativa.
 
+Si cambia la interfaz, actualiza las capturas `docs/demo-en.png` y `docs/demo-es.png` con el ejemplo inicial de cada idioma. Los README las cargan desde GitHub Pages. Comprueba que cada imagen abra la demo en su idioma.
+
 La [integración continua](./.github/workflows/test.yml) también comprueba los tipos. Para repetir solo esa comprobación puedes usar un compilador instalado aparte con `tsc -p .`, o pedir a npm que lo descargue en su caché. El compilador es una herramienta externa de verificación.
 
 ```sh
@@ -42,12 +44,12 @@ npm run release:check
 Este paso es público. Usa el archivo comprobado, con la versión correspondiente. Vuelve a empaquetar y comprobar si modificas algo. npm no permite reutilizar una combinación de nombre y versión ya publicada.
 
 ```sh
-npm publish ./artifacts/decimal-from-locale-0.1.1.tgz --access public --tag latest --registry=https://registry.npmjs.org/
+npm publish ./artifacts/decimal-from-locale-0.1.2.tgz --access public --tag latest --registry=https://registry.npmjs.org/
 ```
 
 Verifica el resultado en el registro. Compara `dist.integrity` con el valor anterior. Prueba la instalación desde npm en otro directorio vacío y guarda la revisión del código que corresponde a la versión publicada.
 
 ```sh
-npm view decimal-from-locale@0.1.1 version dist.integrity dependencies --registry=https://registry.npmjs.org/
+npm view decimal-from-locale@0.1.2 version dist.integrity dependencies --registry=https://registry.npmjs.org/
 npm view decimal-from-locale dist-tags --registry=https://registry.npmjs.org/
 ```

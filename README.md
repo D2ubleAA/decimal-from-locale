@@ -4,6 +4,8 @@ Parse a localized amount **directly into decimal text**. Keep the last cent, tra
 
 **[Try the live demo](https://d2ubleaa.github.io/decimal-from-locale/)** · [Español](https://github.com/D2ubleAA/decimal-from-locale/blob/main/README.es.md) · [npm](https://www.npmjs.com/package/decimal-from-locale) · Zero dependencies · TypeScript declarations · Browser and Node.js
 
+[![Open the demo to see how decimal-from-locale keeps two amounts one cent apart when Number rounds them to the same value.](https://d2ubleaa.github.io/decimal-from-locale/demo-en.png)](https://d2ubleaa.github.io/decimal-from-locale/)
+
 ```sh
 npm install decimal-from-locale
 ```

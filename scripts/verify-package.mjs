@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
@@ -46,10 +46,15 @@ try {
           api.parseDecimal('12.34,56', 'de-DE').index !== 2) throw Error('Package API mismatch')
     `)
   }
-  for (const name of ['README.md', 'README.es.md']) {
+  for (const [name, lang] of [['README.md', 'en'], ['README.es.md', 'es']]) {
     const readme = readFileSync(join(installed, name), 'utf8')
-    const demo = manifest.homepage + (name === 'README.es.md' ? '#es' : '')
-    assert(readme.includes('](' + demo + ')'), 'Missing demo link in ' + name)
+    const demo = manifest.homepage + (lang === 'es' ? '#es' : '')
+    const screenshot = `demo-${lang}.png`
+    const linkedImage = `](${manifest.homepage}${screenshot})](${demo})`
+    const lines = readme.split('\n')
+    assert(lines.some(line => !line.includes('![') && line.includes(`](${demo})`)), 'Missing demo link in ' + name)
+    assert(lines.some(line => line.startsWith('[![') && line.includes(linkedImage)), 'Missing linked screenshot in ' + name)
+    assert(statSync(join('docs', screenshot)).size > 0, 'Empty screenshot for ' + name)
     const snippet = readme.match(/`{3}js\s*([\s\S]*?)`{3}/)?.[1]
     assert(snippet?.includes("from 'decimal-from-locale'"), 'Missing quick start in ' + name)
     run('--input-type=module', '-e', snippet + `

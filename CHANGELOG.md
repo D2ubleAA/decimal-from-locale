@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-29
+
+- Add a screenshot to each README that opens the demo in the same language. GitHub Pages hosts the images so the npm archive stays small.
+
 ## 0.1.1 — 2026-12-29
 
 - Publish the [interactive demo](https://d2ubleaa.github.io/decimal-from-locale/) in English and Spanish on GitHub Pages.

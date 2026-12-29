@@ -4,6 +4,8 @@ Convierte el texto de un formulario o una celda CSV en una **cadena decimal exac
 
 **[Probar la demo interactiva](https://d2ubleaa.github.io/decimal-from-locale/#es)** · [English](https://github.com/D2ubleAA/decimal-from-locale#readme) · [npm](https://www.npmjs.com/package/decimal-from-locale) · Cero dependencias · Tipos para TypeScript · Navegador y Node.js
 
+[![Abre la demo para ver cómo decimal-from-locale conserva un céntimo de diferencia entre dos importes que Number redondea al mismo valor.](https://d2ubleaa.github.io/decimal-from-locale/demo-es.png)](https://d2ubleaa.github.io/decimal-from-locale/#es)
+
 ```sh
 npm install decimal-from-locale
 ```
