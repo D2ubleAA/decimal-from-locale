@@ -108,3 +108,9 @@ La aplicación se ocupa de los cálculos, las divisas, las máscaras de edición
 Desde el repositorio, `npm test` ejecuta las pruebas. Con `npm run demo` puedes importar una columna de ejemplo, generar el formulario sin conexión en `artifacts/demo.html` y actualizar la copia de GitHub Pages en `docs/index.html`. Ambas tareas funcionan sin instalar nada.
 
 ISC © AlexGF
+
+---
+
+Si te ha ayudado a cuadrar hasta el último céntimo, puedes invitarme a un café. ☕
+
+[![Apoya a Alex en GitHub Sponsors](https://raw.githubusercontent.com/D2ubleAA/D2ubleAA/main/assets/sponsor-es.svg)](https://github.com/sponsors/D2ubleAA)

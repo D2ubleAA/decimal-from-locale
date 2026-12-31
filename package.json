@@ -1,7 +1,8 @@
 {
   "name": "decimal-from-locale",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Parse localized decimals into exact strings or scaled BigInts. Preserve trailing zeros and locate invalid grouping in forms and CSV fields.",
+  "funding": "https://github.com/sponsors/D2ubleAA",
   "keywords": [
     "decimal",
     "locale",

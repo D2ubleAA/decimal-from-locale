@@ -108,3 +108,9 @@ This package handles complete decimal fields. Arithmetic, CSV tokenization, live
 In the source checkout, `npm test` runs the tests. Run `npm run demo` to import a sample column, generate the offline form at `artifacts/demo.html` and refresh the GitHub Pages copy at `docs/index.html`. Both commands work without an install.
 
 ISC © AlexGF
+
+---
+
+If this helped you keep track of every last cent, you can buy me a coffee. ☕
+
+[![Sponsor Alex on GitHub](https://raw.githubusercontent.com/D2ubleAA/D2ubleAA/main/assets/sponsor.svg)](https://github.com/sponsors/D2ubleAA)
